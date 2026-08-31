@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NDEGE SMARTLINK CYBER - Premier ICT Center in Kisii</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #6ee7b7;
+            --dark: #0f172a;
+            --dark-card: rgba(15, 23, 42, 0.75);
+            --light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* --- CHANGING ICT BACKGROUND SLIDESHOW --- */
+        .bg-slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 2s ease-in-out, transform 6s ease-in-out;
+            transform: scale(1);
+        }
+
+        .bg-slide.active {
+            opacity: 0.35;
+            transform: scale(1.05);
+        }
+
+        .bg-slideshow::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7));
+            z-index: 1;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero .container {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 35px;
+            color: #cbd5e1;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: var(--dark);
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 242, 254, 0.5);
+        }
+
+        .button.secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: none;
+        }
+
+        .button.secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        section {
+            padding: 100px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .title p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        /* --- GRIDS & CARDS --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--dark-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 35px 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            color: #fff;
+        }
+
+        .card p {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-box {
+            background: var(--dark-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 50px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            line-height: 1.8;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .about-box p {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- BOOKING FORM --- */
+        .form-container {
+            background: var(--dark-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 50px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            max-width: 700px;
+            margin: auto;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .notice {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid #10b981;
+            color: #34d399;
+            text-align: center;
+        }
+
+        /* --- CONTACT CARDS --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .contact-card {
+            background: var(--dark-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 40px 20px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .contact-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .contact-card a, .contact-card p {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .contact-card a:hover {
+            color: var(--primary);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(10, 15, 30, 0.95);
+            position: relative;
+            z-index: 2;
+        }
+
+        footer h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        footer p {
+            color: #94a3b8;
+        }
+
+        /* --- WHATSAPP FLOAT --- */
+        .whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.1);
+        }
+
+        @media(max-width: 768px) {
+            .hero h1 { font-size: 2.3rem; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CHANGING ICT BACKGROUND SLIDESHOW -->
+    <div class="bg-slideshow">
+        <div class="bg-slide active" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1920&q=80');"></div>
+    </div>
+
+    <header>
+        <div class="nav">
+            <span class="logo">⚡ NDEGE SMARTLINK CYBER</span>
+            <nav>
+                <a href="#products">Products</a>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#book">Book</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>NDEGE SMARTLINK CYBER</h1>
+            <p>Your premier, ultra-fast one-stop ICT center located in Kisii, Kenya</p>
+            <div>
+                <a href="#book" class="button">Book a Service</a>
+                <a href="#services" class="button secondary">Explore Services</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <div class="container">
+            <div class="title">
+                <h2>🛍️ Our Products</h2>
+                <p>Top-tier digital creative works and software implementations</p>
+            </div>
+            <div id="productGrid" class="grid">
+                <div class="card">
+                    <h3>🎨 Professional Graphic Design</h3>
+                    <p>Stunning brand logos, business cards, posters, Banners, and high-impact marketing assets tailored for your enterprise.</p>
+                </div>
+                <div class="card">
+                    <h3>🌐 Custom Web Development</h3>
+                    <p>Fully responsive, lightning-fast business websites, landing pages, and web applications built with modern frameworks.</p>
+                </div>
+                <div class="card">
+                    <h3>🛒 E-Commerce Solutions</h3>
+                    <p>Secure online storefronts integrated with M-Pesa and card payment gateways to scale your retail business online.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <div class="title">
+                <h2>💻 Our ICT Services</h2>
+                <p>Professional tech services delivered efficiently at affordable rates</p>
+            </div>
+            <div id="serviceGrid" class="grid">
+                <div class="card">
+                    <h3>🖨️ Printing & Photocopying</h3>
+                    <p>High-speed black & white and vibrant color printing, laminating, scanning, and binding services.</p>
+                </div>
+                <div class="card">
+                    <h3>📸 Passport Photos & KRA</h3>
+                    <p>Instant biometric passport photos and seamless KRA PIN registration, returns filing, and e-Citizen assistance.</p>
+                </div>
+                <div class="card">
+                    <h3>🌐 High-Speed Cyber Café</h3>
+                    <p>Reliable internet connectivity, computer training, online application submissions, and research assistance.</p>
+                </div>
+                <div class="card">
+                    <h3>💡 Utility & Bill Payments</h3>
+                    <p>Convenient KPLC token vending, water bills, TV subscriptions, and government service payments.</p>
+                </div>
+                <div class="card">
+                    <h3>🎓 Exam Registration</h3>
+                    <p>KCPE, KCSE, KUCCPS placement services, college applications, and professional certificate registrations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="title">
+                <h2>About Ndege Smartlink</h2>
+                <p>Get to know who we are</p>
+            </div>
+            <div class="about-box">
+                <p>Ndege Smartlink Cyber is your premier destination for digital services, web development, and comprehensive ICT solutions in Kisii, Kenya. We offer a professional range of technical solutions to help your business scale, run smoothly, and stay connected in the digital age.</p>
+                <p style="margin-top: 25px;"><strong>📞 Call us:</strong> 0754605426 | <strong>📧 Email:</strong> NSMARTLINK1@GMAIL.COM</p>
+                <p><strong>📍 Location:</strong> Kisii, Kenya</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="book">
+        <div class="container">
+            <div class="title">
+                <h2>📅 Book a Service</h2>
+                <p>Schedule your appointment or consultation instantly</p>
+            </div>
+            <div class="form-container">
+                <div id="bookingNotice" class="notice">Booking prepared! Choose how you would like to send your request below.</div>
+                <form id="bookingForm">
+                    <div>
+                        <label for="bookName">Your Name *</label>
+                        <input type="text" id="bookName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div>
+                        <label for="bookPhone">Phone Number *</label>
+                        <input type="tel" id="bookPhone" placeholder="0754605426" required>
+                    </div>
+
+                    <div>
+                        <label for="bookService">Service Needed *</label>
+                        <select id="bookService" required>
+                            <option value="">Select a service...</option>
+                            <option value="Graphic Design">Graphic Design</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Printing & Photocopying">Printing & Photocopying</option>
+                            <option value="KRA & e-Citizen">KRA & e-Citizen Services</option>
+                            <option value="Cyber Café Access">Cyber Café Access</option>
+                            <option value="Exam Registration">Exam Registration</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="bookDate">Date *</label>
+                        <input type="date" id="bookDate" required>
+                    </div>
+
+                    <div>
+                        <label for="bookTime">Time *</label>
+                        <input type="time" id="bookTime" required>
+                    </div>
+
+                    <div>
+                        <label for="bookMessage">Additional Notes</label>
+                        <textarea id="bookMessage" placeholder="Any special requests or instructions..."></textarea>
+                    </div>
+
+                    <!-- Action selection buttons after booking -->
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <button type="button" id="sendEmailBtn" class="button" style="flex: 1; font-size: 0.95rem; text-align: center;"><i class="fa-solid fa-envelope"></i> Send via Email</button>
+                        <button type="button" id="sendWhatsAppBtn" class="button" style="flex: 1; font-size: 0.95rem; text-align: center; background: linear-gradient(135deg, #25d366, #128c7e); color: white;"><i class="fa-brands fa-whatsapp"></i> Send via WhatsApp</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="title">
+                <h2>📞 Contact Us</h2>
+                <p>We are always ready to assist you</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>Phone Support</h3>
+                    <p><a href="tel:0754605426">0754605426</a></p>
+                </div>
+                <div class="contact-card">
+                    <h3>Email Address</h3>
+                    <p><a href="mailto:nsmartlink1@gmail.com">nsmartlink1@gmail.com</a></p>
+                </div>
+                <div class="contact-card">
+                    <h3>Physical Location</h3>
+                    <p>Kisii, Kenya</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>⚡ NDEGE SMARTLINK CYBER</h2>
+        <p>© 2026 All rights reserved</p>
+        <p style="margin-top:10px; opacity:0.7;">Kisii, Kenya | Hotline: 0754605426</p>
+    </footer>
+
+    <!-- WhatsApp Floating Action Button -->
+    <a href="https://wa.me/254754605426" class="whatsapp" target="_blank" aria-label="WhatsApp Chat">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript for Slideshow & Booking Prompt Redirects -->
+    <script>
+        // Background Image Cycling Logic
+        const slides = document.querySelectorAll('.bg-slide');
+        let currentSlide = 0;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        setInterval(nextSlide, 5000);
+
+        // Helper function to fetch form data
+        function getBookingData() {
+            return {
+                name: document.getElementById('bookName').value.trim(),
+                phone: document.getElementById('bookPhone').value.trim(),
+                service: document.getElementById('bookService').value,
+                date: document.getElementById('bookDate').value,
+                time: document.getElementById('bookTime').value,
+                message: document.getElementById('bookMessage').value.trim()
+            };
+        }
+
+        // Validate form before opening prompts
+        function validateForm(data) {
+            if (!data.name || !data.phone || !data.service || !data.date || !data.time) {
+                alert('Please fill out all required fields before submitting your booking.');
+                return false;
+            }
+            return true;
+        }
+
+        // Send via Email (mailto trigger)
+        document.getElementById('sendEmailBtn').addEventListener('click', function() {
+            const data = getBookingData();
+            if (!validateForm(data)) return;
+
+            const subject = encodeURIComponent(`New Booking Request: ${data.service} - ${data.name}`);
+            const body = encodeURIComponent(
+                `Hello Ndege Smartlink Cyber,\n\nI would like to book a service with you. Here are my details:\n\n` +
+                `👤 Name: ${data.name}\n` +
+                `📞 Phone: ${data.phone}\n` +
+                `💻 Service: ${data.service}\n` +
+                `📅 Date: ${data.date}\n` +
+                `⏰ Time: ${data.time}\n` +
+                `📝 Notes: ${data.message || 'None'}\n\nThank you!`
+            );
+
+            window.location.href = `mailto:nsmartlink1@gmail.com?subject=${subject}&body=${body}`;
+        });
+
+        // Send via WhatsApp (WhatsApp API link trigger)
+        document.getElementById('sendWhatsAppBtn').addEventListener('click', function() {
+            const data = getBookingData();
+            if (!validateForm(data)) return;
+
+            const whatsappMessage = encodeURIComponent(
+                `*New Booking Request - Ndege Smartlink Cyber*\n\n` +
+                `👤 *Name:* ${data.name}\n` +
+                `📞 *Phone:* ${data.phone}\n` +
+                `💻 *Service:* ${data.service}\n` +
+                `📅 *Date:* ${data.date}\n` +
+                `⏰ *Time:* ${data.time}\n` +
+                `📝 *Notes:* ${data.message || 'None'}`
+            );
+
+            window.open(`https://wa.me/254754605426?text=${whatsappMessage}`, '_blank');
+        });
+    </script>
+</body>
+</html>
